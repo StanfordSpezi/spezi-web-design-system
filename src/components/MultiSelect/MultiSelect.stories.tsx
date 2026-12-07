@@ -7,6 +7,7 @@
 //
 
 import { type Meta } from "@storybook/react";
+import { useState } from "react";
 import {
   MultiSelect,
   MultiSelectContent,
@@ -65,3 +66,28 @@ export const CustomSearchAndOverflow = () => (
     </MultiSelectContent>
   </MultiSelect>
 );
+
+export const WithCreate = () => {
+  const [values, setValues] = useState<string[]>([]);
+
+  return (
+    <div>
+      <p className="text-muted-foreground mb-2 text-sm">
+        Selected: {values.join(", ") || "None"}
+      </p>
+      <MultiSelect
+        values={values}
+        onValuesChange={setValues}
+        formatValue={(value) => `new sport: ${value}`}
+      >
+        <MultiSelectTrigger className="w-full max-w-[400px]">
+          <MultiSelectValue placeholder="Select or create sports..." />
+        </MultiSelectTrigger>
+        <MultiSelectContent create>
+          <MultiSelectItem value="football">Football</MultiSelectItem>
+          <MultiSelectItem value="basketball">Basketball</MultiSelectItem>
+        </MultiSelectContent>
+      </MultiSelect>
+    </div>
+  );
+};
